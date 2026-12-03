@@ -1668,7 +1668,7 @@ static void vip_fov_tick(uint32_t pid, uint64_t base) {
         char ln[128];
         while (fgets(ln, sizeof(ln), f)) {
             char *k = ln;
-            while (*k == ' ' || *k == '\t') k++;
+            while (*k == ' ' || *k == '	') k++;
             if (*k == '#') continue;
             if (!strncmp(k, "fov=", 4)) {
                 int v = atoi(k + 4);
@@ -1713,7 +1713,7 @@ static void vip_gyro_tick(uint32_t pid, uint64_t base) {
         char ln[160];
         while (fgets(ln, sizeof(ln), f)) {
             char *k = ln;
-            while (*k == ' ' || *k == '\t') k++;
+            while (*k == ' ' || *k == '	') k++;
             if (*k == '#' || !strchr(k, '=')) continue;
             float v = (float)atof(strchr(k, '=') + 1);
             if (!strncmp(k, "sensitivity=", 12) && v > 0.0f)
@@ -2500,6 +2500,8 @@ int main(void) {
 #ifndef HOST_TEST
             if (freeze_req && !kill((pid_t)pid, SIGSTOP))
                 frozen = 1;
+#else
+            (void)freeze_req;
 #endif
             rc = patch_gtavi_session(pid, titleid, first_session && poll == 0, &frozen, &patches);
 #ifndef HOST_TEST
